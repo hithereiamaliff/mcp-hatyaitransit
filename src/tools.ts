@@ -754,8 +754,8 @@ export function registerTools(server: McpServer, ctx: ToolContext): ToolInfo[] {
       return { body: compact({ lat: p.lat, lng: p.lng, text: p.name || p.formattedAddress, name: p.name, placeId: p.placeId, addressComponents: p.addressComponents }), how: 'placeId' };
     }
     if (e.text) {
-      // Place search: our own stops first, then Google places. If it isn't available (no service
-      // key, Google switched off), let the planner resolve the text itself: it knows stop names,
+      // Place search: our own stops first, then GrabMaps places. If it isn't available (no service
+      // key, GrabMaps not set up on the server), let the planner resolve the text itself: it knows stop names,
       // aliases such as "HDY" or "Hat Yai Junction", and can geocode on the server.
       let predictions: PlacePrediction[] = [];
       try {
@@ -920,7 +920,7 @@ export function registerTools(server: McpServer, ctx: ToolContext): ToolInfo[] {
     {
       title: 'Search places',
       description:
-        'Look up a landmark, hotel, mall or address in or around Hat Yai and get placeIds (our transit stops first, then Google places). Use it when a place name is ambiguous, then pass the chosen placeId to plan_journey (originPlaceId / destinationPlaceId) or find_nearby_stops (placeId). Needs HYT_API_KEY on this server. For stop names, search_stops is cheaper.',
+        'Look up a landmark, hotel, mall or address in or around Hat Yai and get placeIds (our transit stops first, then places from GrabMaps). Use it when a place name is ambiguous, then pass the chosen placeId to plan_journey (originPlaceId / destinationPlaceId) or find_nearby_stops (placeId). Needs HYT_API_KEY on this server. For stop names, search_stops is cheaper.',
       inputSchema: {
         query: z.string().trim().min(2).max(100).describe('Place name or address, e.g. "Lee Gardens Plaza Hotel" or "ตลาดกิมหยง".'),
         language,
