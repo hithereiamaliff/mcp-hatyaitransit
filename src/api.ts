@@ -18,7 +18,7 @@ export type QueryValue = string | number | boolean | undefined | null;
 export type Query = Record<string, QueryValue>;
 
 export interface ApiOptions {
-  /** Base URL, e.g. https://hatyaitransit.techmavie.digital (default: HYT_API_URL). */
+  /** Base URL, e.g. https://thailandtransit.techmavie.digital (default: HYT_API_URL). */
   baseUrl?: string;
   /** Service key (default: HYT_API_KEY). Pass '' for "no key". */
   apiKey?: string;

@@ -13,7 +13,7 @@ Nginx (SSL termination + reverse proxy, location /hatyaitransit/)
     ↓ HTTP, 127.0.0.1:8101
 Docker container mcp-hatyaitransit (port 8080 inside)
     ↓ HTTPS, X-API-Key: <service key>
-Hat Yai Transit API (https://hatyaitransit.techmavie.digital)
+Thailand Transit API (https://thailandtransit.techmavie.digital)
 ```
 
 The server is **stateless**: every `POST /mcp` request gets a fresh MCP server and transport, so
@@ -136,6 +136,6 @@ git pull && docker compose up -d --build   # update by hand
 |----------|---------|-------------|
 | `PORT` | `8080` | Port inside the container |
 | `HOST` | `0.0.0.0` | Bind address inside the container |
-| `HYT_API_URL` | `https://hatyaitransit.techmavie.digital` | Hat Yai Transit API |
+| `HYT_API_URL` | `https://thailandtransit.techmavie.digital` | Thailand Transit API (Hat Yai is its default area) |
 | `HYT_API_KEY` | (empty) | Service key; enables `plan_journey` and `search_places` |
 | `HYT_API_TIMEOUT_MS` | `15000` | API request timeout |

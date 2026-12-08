@@ -6,7 +6,7 @@
  * Settings (environment variables or a .env file):
  *   PORT          port to listen on (default 8080)
  *   HOST          address to bind (default 0.0.0.0)
- *   HYT_API_URL   Hat Yai Transit API base URL (default https://hatyaitransit.techmavie.digital)
+ *   HYT_API_URL   Thailand Transit API base URL (default https://thailandtransit.techmavie.digital)
  *   HYT_API_KEY   service key for the API; enables plan_journey and search_places
  */
 import './env.js'; // must stay first: loads .env before anything reads settings

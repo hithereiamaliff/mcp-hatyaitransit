@@ -6,11 +6,15 @@
  */
 import { readFileSync } from 'node:fs';
 
-/** Public Hat Yai Transit API (the REST API behind the Hat Yai Transit web app). */
-export const DEFAULT_API_URL = 'https://hatyaitransit.techmavie.digital';
+/**
+ * Public Thailand Transit API (the REST API behind thailandtransit.techmavie.digital; Hat Yai is its
+ * default area, so every call answers for Hat Yai). Hat Yai Transit's old address,
+ * hatyaitransit.techmavie.digital, redirects everything there since 8 December 2026.
+ */
+export const DEFAULT_API_URL = 'https://thailandtransit.techmavie.digital';
 
 /** Where developers can request their own API key. */
-export const DEVELOPERS_URL = 'https://hatyaitransit.techmavie.digital/developers.html';
+export const DEVELOPERS_URL = 'https://thailandtransit.techmavie.digital/developers.html';
 
 /** Where people can report wrong or outdated data (the API's own code is private). */
 export const REPORT_URL = 'https://threads.com/@hiiialanhere';
