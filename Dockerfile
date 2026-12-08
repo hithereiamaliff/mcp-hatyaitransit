@@ -21,7 +21,7 @@ WORKDIR /app
 ENV NODE_ENV=production \
     PORT=8080 \
     HOST=0.0.0.0 \
-    HYT_API_URL=https://hatyaitransit.techmavie.digital
+    HYT_API_URL=https://thailandtransit.techmavie.digital
 
 # Production dependencies only (no TypeScript, no test tools)
 COPY package.json package-lock.json ./

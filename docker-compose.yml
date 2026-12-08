@@ -20,7 +20,7 @@ services:
       - PORT=8080
       - HOST=0.0.0.0
       - NODE_ENV=production
-      - HYT_API_URL=${HYT_API_URL:-https://hatyaitransit.techmavie.digital}
+      - HYT_API_URL=${HYT_API_URL:-https://thailandtransit.techmavie.digital}
       - HYT_API_KEY=${HYT_API_KEY:-}
       - HYT_API_TIMEOUT_MS=${HYT_API_TIMEOUT_MS:-15000}
     healthcheck:

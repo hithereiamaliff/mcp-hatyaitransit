@@ -8,7 +8,7 @@ MCP (Model Context Protocol) server for public transport in **Hat Yai, Songkhla,
 
 **MCP Endpoint:** `https://mcp.techmavie.digital/hatyaitransit/mcp`
 
-**Data Source:** [Hat Yai Transit](https://hatyaitransit.techmavie.digital) public API ([developer docs and API keys](https://hatyaitransit.techmavie.digital/developers.html))
+**Data Source:** [Thailand Transit](https://thailandtransit.techmavie.digital)'s public API, whose default area is Hat Yai ([developer docs and API keys](https://thailandtransit.techmavie.digital/developers.html)). Hat Yai Transit's old address redirects there since 8 December 2026.
 
 > **Unofficial.** Hat Yai Transit is an independent community app, not affiliated with or endorsed by Songkhla PAO, Airports of Thailand, SRT, KTMB, ViaBus or any operator. EV City Loop times at most stops are estimates, the airport minibus has no timetable, and there is no live vehicle tracking. Always confirm with the operator. Spotted wrong or outdated data? Tell me on [Threads](https://threads.com/@hiiialanhere).
 
@@ -48,7 +48,7 @@ AI assistant (Claude, ChatGPT, Cursor, ...)
     ↓ MCP (Streamable HTTP or stdio)
 Hat Yai Transit MCP Server  (identifies itself as "Hat-Yai-Transit-MCP")
     ↓ HTTPS + X-API-Key (service key)
-Hat Yai Transit API  (https://hatyaitransit.techmavie.digital)
+Thailand Transit API  (https://thailandtransit.techmavie.digital)
 ```
 
 - **Stateless:** every `POST /mcp` request gets a fresh MCP server and transport; nothing is shared between callers.
@@ -181,7 +181,7 @@ Tips for models:
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `HYT_API_URL` | `https://hatyaitransit.techmavie.digital` | Hat Yai Transit API base URL |
+| `HYT_API_URL` | `https://thailandtransit.techmavie.digital` | Thailand Transit API base URL (Hat Yai is its default area) |
 | `HYT_API_KEY` | (empty) | API key sent as `X-API-Key`. Enables `plan_journey` (and `search_places` with the service key). Never logged or returned by any tool. |
 | `HYT_API_TIMEOUT_MS` | `15000` | Timeout for each API request |
 | `PORT` | `8080` | HTTP server port (HTTP mode only) |
@@ -193,7 +193,7 @@ Copy `.env.example` to `.env` for local use.
 
 The API works without a key at **60 requests/minute per IP**, but without one the journey planner and place search are off.
 
-- **Your own copy:** request a free developer key (`hyt_` + 32 hex characters) at [hatyaitransit.techmavie.digital/developers.html](https://hatyaitransit.techmavie.digital/developers.html). It raises the limit to 300 requests/minute and enables `plan_journey`. Place search (`search_places`, and text resolution inside `plan_journey`) stays off; use stop IDs or coordinates instead.
+- **Your own copy:** request a free developer key (`tt_` + 32 hex characters; older `hyt_` keys keep working) at [thailandtransit.techmavie.digital/developers.html](https://thailandtransit.techmavie.digital/developers.html). It raises the limit to 300 requests/minute and enables `plan_journey`. Place search (`search_places`, and text resolution inside `plan_journey`) stays off; use stop IDs or coordinates instead.
 - **The hosted server** uses a *service key* that also allows place search. It is configured on the API server (`API_SERVICE_KEYS=mcp:<key>`) and passed to this server as `HYT_API_KEY` (see [deploy/DEPLOYMENT.md](./deploy/DEPLOYMENT.md)).
 
 ## Self-Hosting
@@ -268,11 +268,11 @@ mcp-hatyaitransit/
 ## Related Projects
 
 - **[Malaysia Transit MCP](https://github.com/hithereiamaliff/mcp-malaysiatransit)**: buses and trains across Malaysia
-- **[Hat Yai Transit](https://hatyaitransit.techmavie.digital)**: the web app this server reads from
+- **[Thailand Transit](https://thailandtransit.techmavie.digital)**: the website and API this server reads from (Hat Yai Transit's old address redirects there)
 
 ## License
 
-MIT - see [LICENSE](./LICENSE). Transit data from the Hat Yai Transit API is open data under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/); attribution: "Hat Yai Transit (unofficial) · © OpenStreetMap contributors · sources listed at https://hatyaitransit.techmavie.digital/sources.html".
+MIT - see [LICENSE](./LICENSE). Transit data from the Thailand Transit API is open data under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/); attribution: "Hat Yai Transit (unofficial) · © OpenStreetMap contributors · sources listed at https://thailandtransit.techmavie.digital/faq.html#faq-data".
 
 ---
 
@@ -286,7 +286,7 @@ MIT - see [LICENSE](./LICENSE). Transit data from the Hat Yai Transit API is ope
 
 **MCP Endpoint:** `https://mcp.techmavie.digital/hatyaitransit/mcp`
 
-**แหล่งข้อมูล:** API สาธารณะของ[หาดใหญ่ทรานสิท](https://hatyaitransit.techmavie.digital) ([เอกสารสำหรับนักพัฒนาและคีย์ API](https://hatyaitransit.techmavie.digital/developers.html))
+**แหล่งข้อมูล:** API สาธารณะของ[ไทยแลนด์ทรานสิท](https://thailandtransit.techmavie.digital) ซึ่งมีหาดใหญ่เป็นพื้นที่เริ่มต้น ([เอกสารสำหรับนักพัฒนาและคีย์ API](https://thailandtransit.techmavie.digital/developers.html)) ที่อยู่เดิมของหาดใหญ่ทรานสิทส่งต่อไปที่นั่นตั้งแต่ 8 ธันวาคม 2569
 
 > **ไม่เป็นทางการ** หาดใหญ่ทรานสิทเป็นแอปชุมชนอิสระ ไม่มีส่วนเกี่ยวข้องหรือได้รับการรับรองจาก อบจ.สงขลา ท่าอากาศยานไทย การรถไฟแห่งประเทศไทย KTMB ViaBus หรือผู้ให้บริการรายใด เวลาของรถ EV รอบเมืองที่ป้ายส่วนใหญ่เป็นเวลาประมาณการ รถมินิบัสสนามบินไม่มีตารางเวลา และไม่มีระบบติดตามตำแหน่งรถแบบเรียลไทม์ โปรดตรวจสอบกับผู้ให้บริการทุกครั้ง พบข้อมูลผิดหรือไม่เป็นปัจจุบัน? แจ้งได้ที่ [Threads](https://threads.com/@hiiialanhere)
 
@@ -330,7 +330,7 @@ MIT - see [LICENSE](./LICENSE). Transit data from the Hat Yai Transit API is ope
     ↓ MCP (Streamable HTTP หรือ stdio)
 เซิร์ฟเวอร์ MCP หาดใหญ่ทรานสิท  (ระบุตัวเองว่า "Hat-Yai-Transit-MCP")
     ↓ HTTPS + X-API-Key (คีย์บริการ)
-API หาดใหญ่ทรานสิท  (https://hatyaitransit.techmavie.digital)
+API ไทยแลนด์ทรานสิท  (https://thailandtransit.techmavie.digital)
 ```
 
 - **ไม่เก็บสถานะ (stateless):** ทุกคำขอ `POST /mcp` จะได้เซิร์ฟเวอร์ MCP และ transport ใหม่ ไม่มีการแชร์ข้อมูลระหว่างผู้เรียกใช้
@@ -471,7 +471,7 @@ curl -X POST https://mcp.techmavie.digital/hatyaitransit/mcp \
 
 | ตัวแปร | ค่าเริ่มต้น | คำอธิบาย |
 |----------|---------|-------------|
-| `HYT_API_URL` | `https://hatyaitransit.techmavie.digital` | URL หลักของ API หาดใหญ่ทรานสิท |
+| `HYT_API_URL` | `https://thailandtransit.techmavie.digital` | URL หลักของ API ไทยแลนด์ทรานสิท (หาดใหญ่เป็นพื้นที่เริ่มต้น) |
 | `HYT_API_KEY` | (ว่าง) | คีย์ API ที่ส่งเป็น `X-API-Key` เปิดใช้ `plan_journey` (และ `search_places` เมื่อเป็นคีย์บริการ) ไม่ถูกบันทึกใน log และไม่มีเครื่องมือใดส่งคืนคีย์นี้ |
 | `HYT_API_TIMEOUT_MS` | `15000` | เวลารอสูงสุดของแต่ละคำขอไปยัง API |
 | `PORT` | `8080` | พอร์ตของเซิร์ฟเวอร์ HTTP (เฉพาะโหมด HTTP) |
@@ -485,7 +485,7 @@ curl -X POST https://mcp.techmavie.digital/hatyaitransit/mcp \
 
 API ใช้งานได้โดยไม่ต้องมีคีย์ที่ **60 คำขอต่อนาทีต่อหมายเลข IP** แต่หากไม่มีคีย์ ระบบวางแผนการเดินทางและการค้นหาสถานที่จะปิดอยู่
 
-- **สำหรับเซิร์ฟเวอร์ที่คุณรันเอง:** ขอคีย์นักพัฒนาฟรี (`hyt_` ตามด้วยเลขฐานสิบหก 32 ตัว) ได้ที่ [hatyaitransit.techmavie.digital/developers.html](https://hatyaitransit.techmavie.digital/developers.html) คีย์นี้เพิ่มขีดจำกัดเป็น 300 คำขอต่อนาทีและเปิดใช้ `plan_journey` ส่วนการค้นหาสถานที่ (`search_places` และการแปลงข้อความเป็นสถานที่ใน `plan_journey`) ยังคงปิดอยู่ ให้ใช้รหัสป้ายหรือพิกัดแทน
+- **สำหรับเซิร์ฟเวอร์ที่คุณรันเอง:** ขอคีย์นักพัฒนาฟรี (`tt_` ตามด้วยเลขฐานสิบหก 32 ตัว คีย์ `hyt_` เดิมยังใช้ได้) ได้ที่ [thailandtransit.techmavie.digital/developers.html](https://thailandtransit.techmavie.digital/developers.html) คีย์นี้เพิ่มขีดจำกัดเป็น 300 คำขอต่อนาทีและเปิดใช้ `plan_journey` ส่วนการค้นหาสถานที่ (`search_places` และการแปลงข้อความเป็นสถานที่ใน `plan_journey`) ยังคงปิดอยู่ ให้ใช้รหัสป้ายหรือพิกัดแทน
 - **เซิร์ฟเวอร์ที่เปิดให้บริการ** ใช้*คีย์บริการ*ที่อนุญาตให้ค้นหาสถานที่ได้ด้วย คีย์นี้ตั้งค่าไว้ที่เซิร์ฟเวอร์ API (`API_SERVICE_KEYS=mcp:<key>`) และส่งให้เซิร์ฟเวอร์นี้ผ่าน `HYT_API_KEY` (ดู [deploy/DEPLOYMENT.md](./deploy/DEPLOYMENT.md))
 
 <a id="th-self-hosting"></a>
@@ -568,13 +568,13 @@ mcp-hatyaitransit/
 ## โปรเจกต์ที่เกี่ยวข้อง
 
 - **[Malaysia Transit MCP](https://github.com/hithereiamaliff/mcp-malaysiatransit)**: รถโดยสารและรถไฟทั่วมาเลเซีย
-- **[หาดใหญ่ทรานสิท](https://hatyaitransit.techmavie.digital)**: เว็บแอปที่เซิร์ฟเวอร์นี้ดึงข้อมูลมา
+- **[ไทยแลนด์ทรานสิท](https://thailandtransit.techmavie.digital)**: เว็บไซต์และ API ที่เซิร์ฟเวอร์นี้ดึงข้อมูลมา (ที่อยู่เดิมของหาดใหญ่ทรานสิทส่งต่อไปที่นั่น)
 
 <a id="th-license"></a>
 
 ## สัญญาอนุญาต
 
-MIT ดูที่ [LICENSE](./LICENSE) ข้อมูลการเดินทางจาก API หาดใหญ่ทรานสิทเป็นข้อมูลเปิดภายใต้ [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) โดยระบุที่มาว่า "Hat Yai Transit (unofficial) · © OpenStreetMap contributors · sources listed at https://hatyaitransit.techmavie.digital/sources.html"
+MIT ดูที่ [LICENSE](./LICENSE) ข้อมูลการเดินทางจาก API ไทยแลนด์ทรานสิทเป็นข้อมูลเปิดภายใต้ [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) โดยระบุที่มาว่า "Hat Yai Transit (unofficial) · © OpenStreetMap contributors · sources listed at https://thailandtransit.techmavie.digital/faq.html#faq-data"
 
 ---
 
